@@ -28,7 +28,7 @@ export default function Privacy() {
       <h2>What we count</h2>
       <p>The app counts how often two things happen: a page is saved, or a reminder is opened. The counts carry no name, no email and nothing you wrote. You can turn this off under Settings, Count usage.</p>
       <p>Patterns can say how many people out of a hundred cry about the same thing. That is worked out from everybody’s pages together, only when at least 20 people share it, and never says who.</p>
-      <p>This website counts visits to its pages, without cookies.</p>
+      <p>This website counts visits to its pages, without cookies. It also shows how many accounts there are in total.</p>
       <h2>What we don’t do</h2>
       <p>No ads, no selling, no tracking across other apps and websites. We don’t ask for your location, photos or contacts.</p>
       <h2>Who helps us run it</h2>

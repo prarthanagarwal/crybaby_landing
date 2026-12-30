@@ -27,13 +27,30 @@ const jsonLd = {
   installUrl: [APP_STORE, PLAY_STORE],
 }
 
-export default function Home() {
+/** How many accounts the app has, refreshed every hour. Without an answer the page leaves the line out. */
+async function countPeople(): Promise<number | null> {
+  try {
+    const answer = await fetch(`${process.env.SUPABASE_URL}/rest/v1/rpc/people`, {
+      headers: { apikey: process.env.SUPABASE_ANON_KEY ?? '' },
+      next: { revalidate: 3600 },
+    })
+    const people = answer.ok ? await answer.json() : null
+    if (Number.isInteger(people)) return people
+    console.error('Could not count people:', answer.status)
+  } catch (error) {
+    console.error('Could not count people:', error)
+  }
+  return null
+}
+
+export default async function Home() {
+  const people = await countPeople()
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Header />
       <main id="main">
-        <OneCry />
+        <OneCry people={people} />
 
         <section className="back">
           <div className="wrap back-grid">

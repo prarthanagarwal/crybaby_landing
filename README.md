@@ -16,4 +16,5 @@ npm test && npm run lint && npm run build
 | `src/app/globals.css` | All colours and styles |
 | `src/art/`, `public/art/` | Dewy, the pictures and the badges, taken from the app |
 | `src/app/get/` | Where the QR code leads: the right store for the phone |
+| `src/app/page.tsx` | The other parts of the home page, and how many people use the app. Needs `SUPABASE_URL` and `SUPABASE_ANON_KEY` |
 | `src/app/api/delete-account/` | Mails deletion requests. Needs `RESEND_API_KEY` |

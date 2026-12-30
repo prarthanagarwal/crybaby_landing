@@ -43,7 +43,8 @@ It is about crying, not mood in general, and it goes back the day after to see w
 ## Evidence on Hand
 
 - The app's drawings as code, and its real screens in `public/screens/` (filled with a made-up person's pages).
-- There are no testimonials, ratings, press or user numbers to show. Do not invent any.
+- One live number: how many accounts there are, counted by the app's database. Say "have started", not "currently": most are not active every month.
+- There are no testimonials, ratings or press to show. Do not invent any.
 
 ## Product Principles
 

@@ -27,7 +27,7 @@ const REASONS = [
 ] as const
 
 /** The first three regions are one story: how much, what about, and the day after. What you pick in one shows up in the next. */
-export function OneCry() {
+export function OneCry({ people }: { people: number | null }) {
   const [volume, setVolume] = useState<(typeof VOLUMES)[number] | null>(null)
   const [reason, setReason] = useState<(typeof REASONS)[number]>(REASONS[0])
   const level = volume?.level ?? 0
@@ -43,6 +43,7 @@ export function OneCry() {
           <h1>The little book for big cries</h1>
           <p className="lead">Write down when you cry. See what it was about, and whether it got lighter.</p>
           <StoreButtons />
+          {people && <p className="people"><strong>{people.toLocaleString('en-US')} people</strong> have started their notebook</p>}
         </div>
         <div className="hero-dewy">
           {volume && <svg key={volume.id} className="tear" viewBox="14 2 52 76" aria-hidden="true"><path d="M40 4C25 28 15 39 15 52a25 25 0 0 0 50 0C65 39 55 28 40 4z" fill="#3FA4DC" /></svg>}

@@ -41,6 +41,7 @@ legend { padding: 0; }
 .button-small { min-height: 46px; padding: 6px 20px; font-size: 1rem; border-radius: 16px; }
 @media (hover: hover) { .button:hover:enabled, a.button:hover { filter: brightness(1.05); } }
 .stores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.people { margin-top: 20px; }
 .tiles { display: grid; gap: 12px; }
 .tile { position: relative; display: block; cursor: pointer; }
 .tile input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; margin: 0; }
