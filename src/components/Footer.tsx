@@ -13,7 +13,7 @@ export function Footer() {
           <a href="https://www.instagram.com/prarthan_agarwal/">Instagram</a>
           <a href="https://x.com/prarthanagarwal">X</a>
         </nav>
-        <p>Made by <a href="https://prarthanagarwal.me">Prarthan Agarwal</a></p>
+        <p>Made by <a href="https://prarthanagarwal.com">Prarthan Agarwal</a></p>
       </div>
     </footer>
   )

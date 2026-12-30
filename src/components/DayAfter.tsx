@@ -15,24 +15,40 @@ const useStill = () => useSyncExternalStore(
   () => false,
 )
 
-/** Follows a number a little behind, so a jump on the slider still looks like weather changing. */
+const PULL = 110
+
+/** Follows a number like a spring that never overshoots, and keeps its speed when the number moves again. */
 function useEased(target: number, still: boolean) {
   const [value, setValue] = useState(target)
-  const now = useRef(target)
+  const motion = useRef({ at: target, speed: 0, target, frame: 0 })
+
   useEffect(() => {
-    if (still) return
-    let frame = 0
-    let last = performance.now()
+    const m = motion.current
+    m.target = target
+    if (still) Object.assign(m, { at: target, speed: 0 })
+    // One loop runs until it arrives. Restarting it on every pointer move made it stutter.
+    if (still || m.frame) return
+    let last = 0
     const tick = (time: number) => {
-      const gap = target - now.current
-      now.current = Math.abs(gap) < 0.004 ? target : now.current + gap * (1 - Math.exp((last - time) / 90))
+      const seconds = last ? Math.min((time - last) / 1000, 0.032) : 0.016
       last = time
-      setValue(now.current)
-      if (now.current !== target) frame = requestAnimationFrame(tick)
+      m.speed += ((m.target - m.at) * PULL - m.speed * 2 * Math.sqrt(PULL)) * seconds
+      m.at += m.speed * seconds
+      const there = Math.abs(m.target - m.at) < 0.002 && Math.abs(m.speed) < 0.02
+      if (there) Object.assign(m, { at: m.target, speed: 0 })
+      setValue(m.at)
+      m.frame = there ? 0 : requestAnimationFrame(tick)
     }
-    frame = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(frame)
+    m.frame = requestAnimationFrame(tick)
   }, [target, still])
+
+  useEffect(() => {
+    const m = motion.current
+    return () => {
+      cancelAnimationFrame(m.frame)
+      m.frame = 0
+    }
+  }, [])
   return still ? target : value
 }
 
@@ -100,9 +116,9 @@ export function DayAfter({ page }: { page: string }) {
         <div className="wrap">
           <label htmlFor="after">How does “{page}” feel now?</label>
           <output htmlFor="after">{LABELS[step - 1]}</output>
-          <div className="slider" style={{ '--at': (mood - 1) / 4 } as React.CSSProperties}>
+          <div className="slider" style={{ '--at': (target - 1) / 4 } as React.CSSProperties}>
             <input
-              id="after" type="range" min={1} max={5} step={0.01} value={target} aria-valuetext={LABELS[step - 1]}
+              id="after" type="range" min={1} max={5} step="any" value={target} aria-valuetext={LABELS[step - 1]}
               onChange={(e) => setTarget(Number(e.target.value))}
               onPointerUp={settle} onPointerCancel={settle} onBlur={settle}
               onKeyDown={(e) => {

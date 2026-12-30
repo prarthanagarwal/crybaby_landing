@@ -23,7 +23,7 @@ const jsonLd = {
   operatingSystem: 'iOS, Android',
   applicationCategory: 'LifestyleApplication',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  author: { '@type': 'Person', name: 'Prarthan Agarwal', url: 'https://prarthanagarwal.me' },
+  author: { '@type': 'Person', name: 'Prarthan Agarwal', url: 'https://prarthanagarwal.com' },
   installUrl: [APP_STORE, PLAY_STORE],
 }
 

@@ -9,7 +9,6 @@
   --coral: #FF5645;
   --coral-edge: #CF3325;
   --tile: #FFF5D9;
-  --tile-edge: #EBD9AA;
   --night: #123B4E;
   --out: cubic-bezier(.23, 1, .32, 1);
   --gap: clamp(72px, 10vw, 136px);
@@ -60,7 +59,7 @@ legend { padding: 0; }
 .cloud { position: absolute; width: clamp(110px, 14vw, 210px); color: #fff; }
 .sun { position: absolute; border-radius: 50%; background: var(--sun); }
 
-.hero { --water: calc(var(--level) * 120px); --pad: clamp(112px, 15vh, 160px); --words: clamp(400px, 36vw, 500px); --dewy: clamp(300px, 34vw, 440px); position: relative; background: var(--sky); overflow: hidden; display: grid; grid-template-columns: 1fr; padding-top: var(--pad); }
+.hero { --water: calc(var(--level) * 120px); --pad: clamp(112px, 15vh, 160px); --words: clamp(400px, 36vw, 500px); --dewy: clamp(300px, 34vw, 440px); position: relative; background: var(--sky); overflow: clip; display: grid; grid-template-columns: 1fr; padding-top: var(--pad); }
 .hero .sun { width: min(46vw, 640px); aspect-ratio: 1; right: max(-4vw, calc(50% - 680px)); top: 60px; }
 .cloud-a { right: 3%; top: 130px; }
 .cloud-b { right: 41%; top: 380px; width: 130px; }
@@ -98,7 +97,8 @@ legend { padding: 0; }
 .page-lines p:last-child { color: var(--soft); }
 
 /* The day after */
-.after { position: relative; overflow: hidden; }
+/* clip, not hidden: a hidden box can still be scrolled, and the sun waiting below made the scene jump */
+.after { position: relative; overflow: clip; }
 .after-sky { position: absolute; inset: 0; }
 .after-sun { position: absolute; width: min(56vw, 620px); aspect-ratio: 1; border-radius: 50%; background: var(--sun); right: max(-2vw, calc(50% - 640px)); top: 70px; }
 .after-sky .cloud { color: inherit; }
@@ -113,19 +113,24 @@ legend { padding: 0; }
 .after-sheet .wrap { max-width: 720px; }
 .after-sheet label { display: block; font-weight: 800; font-size: clamp(1.375rem, 2.6vw, 1.875rem); letter-spacing: -.02em; line-height: 1.15; }
 .after-sheet output { display: block; text-align: center; font-weight: 700; font-size: 1.375rem; margin: 22px 0 6px; }
-.slider { position: relative; height: 56px; }
+.slider { position: relative; height: 56px; container-type: inline-size; --x: calc(var(--at) * (100cqw - 48px)); }
 .slider input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; z-index: 1; }
 .slider input:active { cursor: grabbing; }
+/* As wide as the drawn knob, so the knob stays under the finger. The two can't share one rule. */
+.slider input, .slider input::-webkit-slider-thumb { appearance: none; }
+.slider input::-webkit-slider-thumb { width: 48px; height: 56px; }
+.slider input::-moz-range-thumb { width: 48px; height: 56px; border: 0; }
 .slider-track { position: absolute; inset: 19px 0; border-radius: 9px; overflow: hidden; background: var(--line); }
 .slider-track i { position: absolute; top: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .35; }
-.slider-fill { height: 100%; background: var(--coral); width: calc(22px + var(--at) * (100% - 44px)); }
-.slider-thumb { position: absolute; top: 4px; left: calc(var(--at) * (100% - 48px)); width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--ink); background: #fff; transition: scale .16s var(--out); }
-.slider input:active ~ .slider-thumb { scale: 1.12; }
+.slider-fill { height: 100%; background: var(--coral); transform: translateX(calc(var(--x) + 24px - 100%)); transition: transform .32s var(--out); }
+.slider-thumb { position: absolute; top: 4px; left: 0; translate: var(--x); width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--ink); background: #fff; transition: translate .32s var(--out), scale .16s var(--out); }
+.slider input:active ~ .slider-thumb { scale: 1.12; transition: scale .16s var(--out); }
+.slider input:active ~ .slider-track .slider-fill { transition: none; }
 .slider input:focus-visible ~ .slider-thumb { outline: 3px solid var(--ink); outline-offset: 3px; }
 .slider-ends { display: flex; justify-content: space-between; color: var(--soft); font-size: .9375rem; }
 
 /* What comes back */
-.back { background: #EDE3FA; padding-top: var(--gap); overflow: hidden; }
+.back { background: #EDE3FA; padding-top: var(--gap); overflow: clip; }
 .back-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
 .back-grid > div:first-child { padding-bottom: var(--gap); }
 .phones { display: flex; justify-content: center; gap: clamp(12px, 2.4vw, 32px); height: clamp(380px, 52vw, 600px); }
@@ -187,7 +192,7 @@ details[open] summary svg { rotate: 180deg; }
 details p { padding-bottom: 24px; max-width: 62ch; font-size: 1.125rem; }
 
 /* Get it */
-.get { position: relative; background: var(--sky); padding-top: var(--gap); overflow: hidden; }
+.get { position: relative; background: var(--sky); padding-top: var(--gap); overflow: clip; }
 .get .sun { width: min(70vw, 620px); aspect-ratio: 1; left: 50%; bottom: -200px; translate: -14% 0; }
 .get-grid { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: clamp(24px, 4vw, 56px); align-items: end; }
 .get-grid > div { padding-bottom: var(--gap); }
