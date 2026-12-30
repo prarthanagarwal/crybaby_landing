@@ -1,12 +1,6 @@
 import type { MetadataRoute } from 'next'
+import { SITE } from '@/site'
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/', '/delete-account'],
-    },
-    sitemap: 'https://crybaby.app/sitemap.xml',
-  }
+  return { rules: { userAgent: '*', allow: '/', disallow: '/api/' }, sitemap: `${SITE}/sitemap.xml` }
 }

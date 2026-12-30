@@ -1,0 +1,5 @@
+export const SITE = 'https://crybaby.app'
+export const APP_STORE = 'https://apps.apple.com/app/id6743213528'
+export const PLAY_STORE = 'https://play.google.com/store/apps/details?id=dev.prarthanagarwal.crybaby'
+export const SUPPORT = 'support@crybaby.app'
+export const SUMMARY = 'Write down when you cry. See what it was about, and whether it got lighter. A small, free notebook for iPhone, iPad and Android.'
